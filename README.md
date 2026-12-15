@@ -1,56 +1,123 @@
-# OVERDRIVE — The Game Beyond The Score
+# OVERDRIVE - The Game Beyond the Score
 
-An editorial IPL cricket intelligence frontend built with React, TypeScript, Vite, React Router and Recharts.
+An editorial IPL cricket intelligence dashboard built with React, TypeScript, Vite, React Router, Recharts, and an optional Express/PostgreSQL API.
 
-## Run locally
+## Project Screenshot
+
+![OVERDRIVE full project screenshot](public/assets/project-screenshot.png)
+
+## Features
+
+- Editorial homepage with IPL news, match pulse, records, intelligence, and legends sections
+- Match Centre with season and team filters
+- Detailed match archive pages
+- Searchable player directory and player profiles
+- Career comparison view
+- Franchise/team directory
+- Overdrive Lab with batting, bowling, team, and situation analysis modules
+- IPL season archive and timeline
+- Legends Vault
+- Searchable records and source register
+- Responsive desktop, tablet, and mobile layouts
+
+## Tech Stack
+
+- React
+- TypeScript
+- Vite
+- React Router
+- Recharts
+- Express
+- PostgreSQL with `pg`
+- `dotenv` and CORS
+
+## Getting Started
+
+### Frontend
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+Open `http://localhost:5173`.
+
+### Production Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Included experiences
+### Run Frontend and API
 
-- Editorial newsroom homepage and custom OVERDRIVE identity
-- Match Centre with season/team filters and match detail records
-- Searchable player index, player profile views and career comparison
-- Franchise directory
-- Overdrive Lab with batting/bowling/team/situation modules
-- IPL season archive and interactive season timeline
-- Legends Vault
-- Searchable record book and source register
-- Responsive desktop/tablet/mobile layouts
-
-## Data integrity
-
-The application intentionally distinguishes match-level archive records from delivery-level data. It does not invent ball-by-ball scorecards, partnerships, fall-of-wickets, live commentary or live scores. Some player career totals are a curated demonstration index and must be reconciled against an authoritative statistical feed before production publication. The player-profile seasonal chart is explicitly labeled illustrative. The app's data layer lives in `src/data/ipl.ts` and can be replaced with API-backed repositories.
-
-## Future integration
-
-- Add a Node/Express API and PostgreSQL schema for players, teams, seasons, matches, innings and deliveries.
-- Keep provider credentials server-side; see `.env.example`.
-- Populate the ball-by-ball table from a licensed/authorized feed before enabling phase, chase and over analysis.
-- Replace curated demonstration totals with source-attributed, timestamped records.
-
-## Source register
-
-The UI links to the IPL season winners and award references used to seed the historical archive. Review `src/data/ipl.ts` before production use; the project is a frontend-first implementation, not a licensed live data provider.
+```bash
+npm run dev:all
+```
 
 ## Optional PostgreSQL API
 
-The Express API and relational schema are scaffolded under `server/`.
+The Express API and relational schema are available under `server/`.
 
 ```bash
 cp .env.example .env
-# Set DATABASE_URL, then apply server/schema.sql to your PostgreSQL database.
+# Set DATABASE_URL in .env
 npm run api
 ```
 
-The API exposes `/api/health`, `/api/players`, `/api/teams`, `/api/seasons` and `/api/matches`. Without database credentials it reports `database_not_configured`; the React experience continues using the clearly labeled local demonstration dataset. The schema includes innings, deliveries, provenance and verification timestamps so ball-by-ball analytics can be enabled only after a licensed feed is imported.
+Apply the database schema:
+
+```sql
+\i server/schema.sql
+```
+
+Available API endpoints:
+
+- `GET /api/health`
+- `GET /api/players`
+- `GET /api/teams`
+- `GET /api/seasons`
+- `GET /api/matches`
+
+Without database credentials, the API reports `database_not_configured`. The React application continues to use the clearly labeled local demonstration data.
+
+## Application Routes
+
+| Route | Experience |
+| --- | --- |
+| `/` | Editorial homepage |
+| `/matches` | Match Centre |
+| `/matches/:id` | Match detail |
+| `/players` | Player directory |
+| `/players/:id` | Player profile |
+| `/compare` | Player comparison |
+| `/teams` | Franchise index |
+| `/teams/:id` | Franchise detail |
+| `/intelligence` | Overdrive Lab |
+| `/archive` | IPL season archive |
+| `/records` | Record book |
+| `/legends` | Legends Vault |
+
+## Project Structure
+
+```text
+src/
+  App.tsx          React routes and application views
+  main.tsx         React entry point
+  styles.css       Responsive visual system
+  data/ipl.ts      Demonstration IPL archive data
+server/
+  index.js         Express API
+  schema.sql       PostgreSQL relational schema
+public/
+  assets/          Hero and brand assets
+  favicon.svg
+```
+
+## Data Integrity
+
+The application distinguishes match-level archive records from delivery-level data. It does not fabricate ball-by-ball scorecards, partnerships, fall-of-wickets, live commentary, or live scores.
+
+Some player career totals are a curated demonstration index and must be reconciled with an authoritative statistical feed before production publication. The player-profile seasonal chart is explicitly labeled illustrative.
+
+The local data layer is in `src/data/ipl.ts` and can be replaced with API-backed repositories. The PostgreSQL schema includes players, teams, seasons, matches, innings, deliveries, provenance, and verification timestamps for future licensed feed integration.
